@@ -12,3 +12,21 @@ eslint:
   filter: "(?P<line>{lines}):(?P<column>\\d+)\\s+error\\s+(?P<message>.+)"
   installation: "npm install -g eslint"
 ```
+
+# [LintR](https://github.com/jimhester/lintr)
+Kudos to [@freedryk](https://github.com/freedryk)
+```yaml
+lintr:
+  extensions:
+  - .R
+  command: R
+  arguments:
+  - "--slave"
+  - "--no-save"
+  - "--no-restore"
+  - "-e"
+  - "suppressPackageStartupMessages(library(lintr));lint(commandArgs(TRUE))"
+  - "--args"
+  filter: "^{filename}:(?P<line>{lines}):((?P<column>\\d+):)? (?P<severity>.+): (?P<message>.+)$"
+  installation: "Install package 'lintr' within R"
+```
