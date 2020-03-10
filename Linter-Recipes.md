@@ -9,7 +9,7 @@ eslint:
   extensions:
   - .js
   command: eslint
-  filter: "(?P<line>{lines}):(?P<column>\\d+)\\s+error\\s+(?P<message>.+)"
+  filter: "\\s+(?P<line>{lines}):(?P<column>\\d+)\\s+error\\s+(?P<message>.+)"
   installation: "npm install -g eslint"
 ```
 
